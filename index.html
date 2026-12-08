@@ -4,10 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio - Cybersecurity Student</title>
+    <meta name="description" content="Portfolio of Abhishek Neupane, a cybersecurity student based in Sydney, Australia.">
+    <script>
+        // Apply saved or system theme before first paint to avoid a flash
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                theme = 'dark';
+            }
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <!-- Header Section -->
     <header>
         <div class="container">
@@ -20,10 +34,15 @@
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
-                <div class="burger">
-                    <div class="line1"></div>
-                    <div class="line2"></div>
-                    <div class="line3"></div>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <div class="line1"></div>
+                        <div class="line2"></div>
+                        <div class="line3"></div>
+                    </button>
                 </div>
             </nav>
         </div>
@@ -35,6 +54,7 @@
             <div class="hero-content">
                 <h1>Hi, I'm <span class="highlight">Mr Abhishek Neupane</span></h1>
                 <h2>Cybersecurity Student @ BITS</h2>
+                <p class="hero-typed">Focused on <span class="typed-text" id="typedText" data-words='["network security","penetration testing","ethical hacking","secure systems"]'>network security</span><span class="cursor" aria-hidden="true"></span></p>
                 <p>Passionate about digital security, ethical hacking, and building secure systems.</p>
                 <div class="hero-buttons">
                     <a href="#projects" class="btn primary-btn">View Projects</a>
@@ -62,7 +82,7 @@
                         </div>
                         <div class="detail-item">
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>Your Location</span>
+                            <span>Sydney, Australia</span>
                         </div>
                         <div class="detail-item">
                             <i class="fas fa-laptop-code"></i>
@@ -174,8 +194,13 @@
     <section id="projects" class="projects">
         <div class="container">
             <h2 class="section-title">My Projects</h2>
+            <div class="project-filters" role="group" aria-label="Filter projects by language">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="python">Python</button>
+                <button type="button" class="filter-btn" data-filter="java">Java</button>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card" data-tags="python">
                     <div class="project-image">
                         <img src="images/portfolio background.jpg" alt="Network Vulnerability Scanner" class="project-bg">
                         <div class="project-icon">
@@ -197,7 +222,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-tags="java">
                     <div class="project-image">
                         <img src="images/portfolio background.jpg" alt="Secure File Transfer System" class="project-bg">
                         <div class="project-icon">
@@ -219,7 +244,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-tags="python">
                     <div class="project-image">
                         <img src="images/portfolio background.jpg" alt="Automated Threat Intelligence" class="project-bg">
                         <div class="project-icon">
@@ -267,7 +292,7 @@
                     </div>
                     <div class="social-links">
                         <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="https://github.com/abhi-cyberhub" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-github"></i></a>
                         <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
                         <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
                     </div>
@@ -279,7 +304,7 @@
                             <input type="text" id="name" placeholder="Abhishek Neupane" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" id="email" placeholder="abhishekneupane2059@gmail.contactForm" required>
+                            <input type="email" id="email" placeholder="you@example.com" required>
                         </div>
                         <div class="form-group">
                             <input type="text" id="subject" placeholder="Subject" required>
@@ -288,6 +313,7 @@
                             <textarea id="message" placeholder="Your Message" required></textarea>
                         </div>
                         <button type="submit" class="btn primary-btn">Send Message</button>
+                        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -309,6 +335,8 @@
             </div>
         </div>
     </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <script src="js/main.js"></script>
 </body>
