@@ -5,12 +5,15 @@ A modern, responsive portfolio website designed for a cybersecurity student at B
 ## Features
 
 - Fully responsive design that works on all devices
-- Modern UI with smooth animations and transitions
-- Interactive navigation with smooth scrolling
+- Light and dark theme toggle (follows your system setting, remembers your choice)
+- Typing effect in the hero section
+- Smooth scrolling, scroll-progress bar and back-to-top button
+- Header that becomes solid on scroll, with the active section highlighted
 - Skills section with animated progress bars
-- Project showcase with hover effects
-- Contact form with validation
-- Mobile-friendly navigation
+- Project showcase with hover effects and Python / Java filters
+- Scroll-reveal animations (respects "reduce motion" settings)
+- Contact form with inline validation that opens your email app to send
+- Mobile-friendly, accessible navigation
 
 ## Technologies Used
 
