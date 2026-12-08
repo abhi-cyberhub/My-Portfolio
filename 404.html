@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Abhishek Neupane</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#070b14">
+    <script>
+        // Make relative links work from any URL depth (GitHub Pages project sites live under /<repo>/)
+        (function () {
+            var base = '/';
+            if (/\.github\.io$/.test(location.hostname)) {
+                var seg = location.pathname.split('/')[1];
+                if (seg) base = '/' + seg + '/';
+            }
+            if (location.protocol !== 'file:') document.write('<base href="' + base + '">');
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="nf">
+        <div class="nf-card glass">
+            <div class="nf-code gradient-text" aria-hidden="true">404</div>
+            <h1>This page doesn't exist</h1>
+            <p class="section-lead">The link may be broken or the page may have moved.</p>
+            <div class="nf-term" role="img" aria-label="Terminal output: command not found">
+                <div><span class="p">visitor@abhishek:~$</span> cd <span id="nfPath">/this-page</span></div>
+                <div><span class="e">bash: no such file or directory</span></div>
+                <div><span class="m">// try heading back home</span></div>
+            </div>
+            <div class="hero-cta" style="justify-content:center;margin-bottom:0">
+                <a class="btn btn-primary" href="./">Back to the portfolio</a>
+                <a class="btn btn-ghost" href="./#contact">Contact me</a>
+            </div>
+        </div>
+    </main>
+    <script>
+        (function () { var p = document.getElementById('nfPath'); if (p) p.textContent = location.pathname.slice(0, 60); })();
+    </script>
+</body>
+</html>

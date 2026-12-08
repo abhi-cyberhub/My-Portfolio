@@ -1,88 +1,58 @@
-# Modern Portfolio Website
+# Abhishek Neupane | Portfolio
 
-A modern, responsive portfolio website designed for a cybersecurity student at BITS. The site showcases skills, projects, and contact information with a sleek, professional design.
+Personal portfolio for an aspiring IT and cybersecurity professional based in Sydney, Australia.
+Plain HTML, CSS and JavaScript: no build step, no frameworks, no external dependencies.
+
+**Live site (once GitHub Pages is on):** https://abhi-cyberhub.github.io/My-Portfolio/
 
 ## Features
 
-- Fully responsive design that works on all devices
-- Light and dark theme toggle (follows your system setting, remembers your choice)
-- Typing effect in the hero section
-- Smooth scrolling, scroll-progress bar and back-to-top button
-- Header that becomes solid on scroll, with the active section highlighted
-- Skills section with animated progress bars
-- Project showcase with hover effects and Python / Java filters
-- Scroll-reveal animations (respects "reduce motion" settings)
-- Contact form with inline validation that opens your email app to send
-- Mobile-friendly, accessible navigation
+- Dark and light themes (remembers your choice, follows your system setting by default)
+- Animated hero with typing roles, loading screen, scroll progress bar, reveal-on-scroll animations
+- Interactive network-style canvas background and a subtle cursor glow (disabled for reduced-motion visitors)
+- Expertise section with four categories (Cybersecurity, Networking & Infrastructure, Programming & Development, Tools & Technologies)
+- Project showcase with tags, GitHub links and category filtering
+- Live GitHub repositories (fetched from the GitHub API with a built-in fallback)
+- Cybersecurity lab section with an interactive network diagram
+- Education and journey timeline
+- Command-line style interactive terminal (try `help`, `skills`, `projects`)
+- Validated contact form (opens your email app, nothing is stored), copy-email button, social links
+- Printable one-page CV (`cv.html`, save as PDF from the print dialog)
+- Custom `404.html`, SEO and social-sharing metadata, `robots.txt`, `sitemap.xml`
+- Accessible: skip link, keyboard-friendly tabs and menus, visible focus, ARIA labels, reduced-motion support
 
-## Technologies Used
-
-- HTML5
-- CSS3 (with CSS variables, flexbox, and grid)
-- JavaScript (vanilla, no frameworks)
-- Font Awesome for icons
-
-## File Structure
+## Project structure
 
 ```
-├── index.html          # Main HTML file
-├── css/
-│   └── style.css       # Main stylesheet
-├── js/
-│   └── main.js         # JavaScript functionality
-└── images/             # Directory for images (add your own)
+index.html          Main page
+cv.html             Printable CV
+404.html            Custom not-found page
+css/style.css       Design system and all styles
+js/main.js          Theme, navigation, tabs, filters, form, effects
+js/background.js    Canvas network background
+js/terminal.js      Command-line portfolio (reads its answers from the page)
+js/github.js        Live GitHub repositories
+images/             Profile photo and social-sharing image
 ```
 
-## Customization Instructions
+## Run it locally
 
-### 1. Personal Information
+Open `index.html` in a browser, or serve the folder:
 
-Edit the `index.html` file to replace placeholder content with your own:
-
-- Update your name, location, and contact details
-- Modify the "About Me" section with your own background and interests
-- Adjust skills and their proficiency levels in the Skills section
-- Add your own projects with descriptions and links
-
-### 2. Color Scheme
-
-To change the color scheme, edit the CSS variables in the `:root` selector in `css/style.css`:
-
-```css
-:root {
-    --primary-color: #4a69bd;      /* Main accent color */
-    --secondary-color: #6a89cc;    /* Secondary accent color */
-    --accent-color: #1e3799;       /* Darker accent for hover states */
-    --dark-color: #1e272e;         /* Dark sections background */
-    --light-color: #f5f6fa;        /* Light sections background */
-    --text-color: #2c3e50;         /* Main text color */
-    /* ... other variables ... */
-}
+```
+python3 -m http.server 8000
 ```
 
-### 3. Images
+then visit http://localhost:8000.
 
-- Replace placeholder images with your own by adding them to the `images` directory
-- Make sure to update any image paths in the HTML and CSS files
+## Keeping it up to date
 
-## Browser Compatibility
+- **Add a project:** copy an `<article class="project">` block in `index.html`, change the text, and set `data-cats` (for example `cybersecurity python`). Add a link by replacing the "Repository link coming soon" note with a GitHub button.
+- **Add skills:** add an `<li class="chip">` to the matching panel in the Expertise section.
+- **Add certifications:** none are listed on purpose. When you earn one, add a section to `index.html` (and `cv.html`) so every claim stays accurate.
+- **CV as a PDF file:** edit `cv.html`, print it to PDF, and save it as `Abhishek-Neupane-CV.pdf` next to `index.html`. A "Download PDF" button then appears on the CV page automatically.
+- **Different site address:** if the site is not served from `abhi-cyberhub.github.io/My-Portfolio`, update the canonical and social URLs in `index.html`, plus `robots.txt` and `sitemap.xml`.
 
-The website is compatible with:
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Opera (latest)
+## Contact
 
-## Getting Started
-
-1. Clone or download this repository
-2. Customize the content in the HTML file
-3. Add your own images to the images directory
-4. Open index.html in your browser to view the site
-5. For deployment, upload all files to your web hosting provider
-
-## Credits
-
-- Icons by [Font Awesome](https://fontawesome.com/)
-- Fonts by Google Fonts 
+abhishekneupane2059@gmail.com · [GitHub](https://github.com/abhi-cyberhub) · [LinkedIn](https://www.linkedin.com/in/abhishek-neupane-40848b256)
